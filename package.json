@@ -1,0 +1,18 @@
+{
+  "name": "drive-operational-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Base modular para inteligência operacional veicular.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

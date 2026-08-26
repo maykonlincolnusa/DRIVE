@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1118" />
+    <title>DRIVE · Centro Operacional</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="DRIVE início"><span class="brand-mark">D</span><span>DRIVE<small>OPERATIONAL INTELLIGENCE</small></span></a>
+        <nav aria-label="Navegação principal">
+          <a class="nav-item active" href="#overview"><span>◈</span>Visão operacional</a>
+          <a class="nav-item" href="#telemetry"><span>⌁</span>Telemetria</a>
+          <a class="nav-item" href="#diagnostics"><span>⊕</span>Diagnósticos</a>
+          <a class="nav-item" href="#alerts"><span>△</span>Alertas <b id="alert-count">0</b></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          Gateway simulado conectado
+          <small>CAN · CAN-FD · OBD-II · UDS</small>
+        </div>
+      </aside>
+
+      <main id="top">
+        <header class="topbar">
+          <div><p class="eyebrow">FROTA / VEÍCULO ATIVO</p><h1 id="vehicle-name">DRIVE-DEMO-01</h1><span class="subtle" id="vin">—</span></div>
+          <div class="header-actions"><span class="live"><i></i> AO VIVO</span><span class="timestamp" id="last-updated">Aguardando telemetria</span></div>
+        </header>
+
+        <section class="banner" id="overview">
+          <div class="vehicle-glyph">▱</div>
+          <div><p class="eyebrow">ESTADO DO VEÍCULO</p><strong id="vehicle-mode">—</strong><span id="vehicle-summary">Sincronizando gateway</span></div>
+          <div class="banner-metric"><span>ODÔMETRO</span><strong id="odometer">—</strong></div>
+          <div class="banner-metric"><span>SAÚDE DA BATERIA</span><strong id="battery-health">—</strong></div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Métricas principais">
+          <article class="metric-card accent-blue"><div class="metric-title">MOTOR <span>ECM</span></div><strong id="rpm">—</strong><small>RPM <em id="engine-load">— carga</em></small><div class="bar"><i id="rpm-bar"></i></div></article>
+          <article class="metric-card accent-cyan"><div class="metric-title">VELOCIDADE <span>GPS/CAN</span></div><strong id="speed">—</strong><small>km/h <em id="throttle">— acelerador</em></small><div class="bar"><i id="speed-bar"></i></div></article>
+          <article class="metric-card accent-green"><div class="metric-title">BATERIA <span>BMS</span></div><strong id="battery-voltage">—</strong><small>V <em id="battery-current">—</em></small><div class="bar"><i id="battery-bar"></i></div></article>
+          <article class="metric-card accent-amber"><div class="metric-title">ARREFECIMENTO <span>ECM</span></div><strong id="coolant">—</strong><small>°C <em id="oil-temp">— óleo</em></small><div class="bar"><i id="coolant-bar"></i></div></article>
+        </section>
+
+        <section class="content-grid" id="telemetry">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">TELEMETRIA</p><h2>Rotação do motor</h2></div><div class="legend"><i></i> RPM <button class="icon-button" id="refresh-chart" title="Atualizar gráfico">↻</button></div></div>
+            <div class="chart-wrap"><canvas id="telemetry-chart" aria-label="Gráfico de RPM"></canvas><div class="chart-labels"><span>120 s</span><span>90 s</span><span>60 s</span><span>30 s</span><span>agora</span></div></div>
+          </article>
+
+          <article class="panel system-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SISTEMAS</p><h2>Temperaturas & freios</h2></div><span class="healthy" id="system-status">NORMAL</span></div>
+            <dl class="system-list">
+              <div><dt>Ambiente</dt><dd id="ambient-temp">—</dd></div>
+              <div><dt>Admissão</dt><dd id="intake-temp">—</dd></div>
+              <div><dt>Cabine</dt><dd id="cabin-temp">—</dd></div>
+              <div><dt>Pressão de freio</dt><dd id="brake-pressure">—</dd></div>
+              <div><dt>Pastilhas dianteiras</dt><dd id="front-pad">—</dd></div>
+              <div><dt>Pastilhas traseiras</dt><dd id="rear-pad">—</dd></div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="content-grid lower-grid">
+          <article class="panel tires-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SENSORES</p><h2>Pneus e rodas</h2></div><span class="subtle">bar / km/h</span></div>
+            <div class="tires"><div class="tire front-left"><span>FL</span><strong id="tire-0">—</strong><small id="wheel-0">—</small></div><div class="tire front-right"><span>FR</span><strong id="tire-1">—</strong><small id="wheel-1">—</small></div><div class="vehicle-silhouette">⌬</div><div class="tire rear-left"><span>RL</span><strong id="tire-2">—</strong><small id="wheel-2">—</small></div><div class="tire rear-right"><span>RR</span><strong id="tire-3">—</strong><small id="wheel-3">—</small></div></div>
+          </article>
+
+          <article class="panel" id="diagnostics">
+            <div class="panel-heading"><div><p class="eyebrow">DIAGNÓSTICOS</p><h2>ECUs monitoradas</h2></div><span class="subtle" id="uds-status">UDS</span></div>
+            <div class="ecu-list" id="ecu-list"></div>
+          </article>
+        </section>
+
+        <section class="content-grid lower-grid">
+          <article class="panel alerts-panel" id="alerts">
+            <div class="panel-heading"><div><p class="eyebrow">CENTRO DE ALERTAS</p><h2>Eventos operacionais</h2></div><span class="subtle" id="dtc-count">0 DTCs ativos</span></div>
+            <div id="alerts-list" class="alerts-list"><div class="empty-state">Nenhuma condição requer atenção.</div></div>
+          </article>
+          <article class="panel simulator-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LABORATÓRIO</p><h2>Injetar condição simulada</h2></div><span class="subtle">ambiente seguro</span></div>
+            <p>Gera dados de barramento e DTCs para validar alertas e fluxos operacionais.</p>
+            <div class="fault-grid">
+              <button data-fault="overheat">Temperatura do motor</button><button data-fault="low-battery">Bateria baixa</button><button data-fault="low-tire">Pneu com baixa pressão</button><button data-fault="brake-wear">Desgaste de freio</button>
+            </div>
+          </article>
+        </section>
+
+        <footer>DRIVE Core 0.1 · Dados simulados · Nenhum comando é enviado ao veículo</footer>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
